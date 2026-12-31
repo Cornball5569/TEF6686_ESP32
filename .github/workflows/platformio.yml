@@ -11,9 +11,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        environment: [esp32, dp666, attaky]
 
     steps:
       - uses: actions/checkout@v4
@@ -29,11 +26,11 @@ jobs:
       - name: Install PlatformIO
         run: pip install platformio
 
-      - name: Build firmware
-        run: pio run -e ${{ matrix.environment }}
+      - name: Build dp666 firmware
+        run: pio run -e dp666
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
-          name: firmware-${{ matrix.environment }}
-          path: .pio/build/${{ matrix.environment }}/firmware.bin
+          name: firmware-dp666
+          path: .pio/build/dp666/firmware.bin
