@@ -1094,11 +1094,11 @@ void TEF6686::setFMNoiseBlanker(uint16_t start) {
 void TEF6686::setStereoLevel(uint8_t start) {
   stereoStart = start;
   if (start == 0 || fmsiActive) {
-    devTEF_Radio_Set_Stereo_Level(0, start * 10, 60);
+    devTEF_Radio_Set_Stereo_Level(0, start * 10, 240);
     devTEF_Radio_Set_Stereo_Noise(0, 240, 200);
     devTEF_Radio_Set_Stereo_Mph(0, 240, 200);
   } else {
-    devTEF_Radio_Set_Stereo_Level(3, start * 10, 60);
+    devTEF_Radio_Set_Stereo_Level(3, start * 10, 240);
     devTEF_Radio_Set_Stereo_Noise(3, 240, 200);
     devTEF_Radio_Set_Stereo_Mph(3, 240, 200);
   }
